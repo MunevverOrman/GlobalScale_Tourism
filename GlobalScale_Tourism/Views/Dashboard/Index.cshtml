@@ -1,0 +1,389 @@
+﻿
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var acc = Model.AccommodationTypes ?? new List<AccommodationTypeVm>();
+    var totalAccBookings = acc.Sum(x => x.BookingCount);    
+    var topCities = Model.TopCities ?? new List<TopCityVm>();
+    var maxCityBookings = topCities.Any() ? topCities.Max(x => x.BookingCount) : 0;
+}
+
+
+
+
+
+<main class="p-6 space-y-6">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+    
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-primary/10 rounded-lg">
+                    <span class="material-icons text-primary">payments</span>
+                </div>
+            </div>
+            <h3 class="text-slate-500 dark:text-slate-400 text-sm font-medium">Toplam Gelir</h3>
+            <p class="text-2xl font-bold mt-1">@Model.TotalRevenue</p>
+
+            <div class="mt-4 h-1 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-primary" style="width:75%"></div>
+            </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-indigo-500/10 rounded-lg">
+                    <span class="material-icons text-indigo-500">confirmation_number</span>
+                </div>
+            </div>
+            <h3 class="text-slate-500 dark:text-slate-400 text-sm font-medium">Ortalama Rezervasyon Değeri</h3>
+            <p class="text-2xl font-bold mt-1">@Model.AvgBookingValue</p>
+            <div class="mt-4 h-1 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-indigo-500 w-1/2"></div>
+            </div>
+        </div>
+
+
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-amber-500/10 rounded-lg">
+                    <span class="material-icons text-amber-500">hotel</span>
+                </div>
+            </div>
+            <h3 class="text-slate-500 dark:text-slate-400 text-sm font-medium">Doluluk Oranı</h3>
+            <p class="text-2xl font-bold mt-1">%@Model.OccupancyRate</p>
+
+            @{
+                var occ = Model.OccupancyRate;
+                if (occ < 0) occ = 0;
+                if (occ > 100) occ = 100;
+            }
+            <div class="mt-4 h-1 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-amber-500" style="width:@occ%"></div>
+            </div>
+        </div>
+
+
+        <div class="bg-white dark:bg-slate-900 p-5 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+            <div class="flex justify-between items-start mb-4">
+                <div class="p-2 bg-rose-500/10 rounded-lg">
+                    <span class="material-icons text-rose-500">event_available</span>
+                </div>
+            </div>
+            <h3 class="text-slate-500 dark:text-slate-400 text-sm font-medium">Toplam Rezervasyon</h3>
+            <p class="text-2xl font-bold mt-1">@Model.TotalReservationCount.ToString("N0")</p>
+            <div class="mt-4 h-1 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-rose-500 w-full"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col min-h-[340px]">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+                <h2 class="font-bold">Ülkelere Göre Gelir Durumu</h2>
+                <div class="flex gap-2">
+                    <button class="px-3 py-1 bg-slate-100 dark:bg-slate-800 rounded text-xs font-medium" type="button">Daily</button>
+                    <button class="px-3 py-1 bg-primary text-white rounded text-xs font-medium" type="button">Monthly</button>
+                </div>
+            </div>
+
+            <div class="p-5 h-[240px]">
+                <canvas id="revenueByCountryChart" height="190"></canvas>
+            </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 min-h-[340px]">
+            <h2 class="font-bold mb-6">Konaklama Türü</h2>
+
+            <div class="flex flex-col items-center justify-center space-y-4 py-2">
+
+                <div class="relative w-36 h-36 rounded-full border-[12px] border-primary flex items-center justify-center">
+                    <div class="absolute inset-0 rounded-full border-[12px] border-slate-300 dark:border-slate-800 border-l-transparent border-t-transparent rotate-45"></div>
+
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
+                        <p class="text-[clamp(16px,2.6vw,26px)] font-bold leading-none text-slate-900 dark:text-white">
+                            @totalAccBookings.ToString("N0")
+                        </p>
+                        <p class="mt-1 text-[10px] text-slate-500 uppercase font-semibold tracking-widest">
+                            Onaylanmış Rezervasyonlar
+                        </p>
+                    </div>
+                </div>
+
+                <div class="w-full space-y-3">
+                    @if (acc.Any())
+                    {
+                        @for (int i = 0; i < acc.Count; i++)
+                        {
+                            var item = acc[i];
+
+                            var dotColor =
+                            i % 4 == 0 ? "bg-primary" :
+                            i % 4 == 1 ? "bg-indigo-400" :
+                            i % 4 == 2 ? "bg-slate-500" :
+                            "bg-slate-700";
+
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-2 h-2 rounded-full @dotColor"></span>
+                                    <span class="text-sm">@item.TypeName</span>
+                                </div>
+                                <span class="text-sm font-semibold" title="Revenue: @item.Revenue.ToString("C0")">
+                                    @item.Percentage.ToString("0.##")%
+                                </span>
+                            </div>
+                        }
+                    }
+                    else
+                    {
+                        <div class="text-sm text-slate-500">Accommodation Type verisi bulunamadı.</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="font-bold">Aylık Gelir Karşılaştırması</h2>
+                <div class="flex items-center gap-4 text-xs font-medium">
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3 h-0.5 bg-primary"></span> @Model.ThisYear
+                    </div>
+                    <div class="flex items-center gap-1.5 text-slate-500">
+                        <span class="w-3 h-0.5 bg-slate-400"></span> @Model.LastYear
+                    </div>
+                </div>
+            </div>
+
+            <div class="h-64 relative">
+                <canvas id="monthlyRevenueChart"></canvas>
+            </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5">
+            <h2 class="font-bold mb-6">Hacim bakımından en iyi 5 şehir</h2>
+
+            @if (topCities.Any())
+            {
+                <div class="space-y-6">
+                    @foreach (var c in topCities)
+                    {
+                        var pct = maxCityBookings == 0 ? 0 : (int)Math.Round((c.BookingCount * 100.0) / maxCityBookings);
+                        if (pct < 5 && c.BookingCount > 0) pct = 5;
+
+                        <div class="space-y-2">
+                            <div class="flex justify-between text-xs font-medium">
+                                <span>@c.CityName, @c.CountryName</span>
+                                <span class="text-slate-400">@c.BookingCount.ToString("N0") rezervasyon</span>
+                            </div>
+                            <div class="h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-primary" style="width:@pct%"></div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="text-sm text-slate-500">Top Cities verisi bulunamadı.</div>
+            }
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+                <h2 class="font-bold">En Yüksek Performans Gösteren 10 Otel</h2>
+                <button class="text-primary text-xs font-bold uppercase tracking-wider hover:underline" type="button">View All</button>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 uppercase text-[10px] font-bold tracking-widest">
+                        <tr>
+                            <th class="px-6 py-4">Otel Adı</th>
+                            <th class="px-6 py-4">Şehir</th>
+                            <th class="px-6 py-4">Ortalama Günlük Fiyat(ADR)</th>
+                            <th class="px-6 py-4">Ciro</th>
+                            <th class="px-6 py-4">Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                        @foreach (var hotel in Model.TopHotels)
+                        {
+                            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                                <td class="px-6 py-4 font-medium">@hotel.HotelName</td>
+                                <td class="px-6 py-4 text-slate-500">@hotel.Region</td>
+                                <td class="px-6 py-4 font-mono">@hotel.ADR.ToString("C0")</td>
+                                <td class="px-6 py-4 font-bold text-primary">@hotel.RevenueVal.ToString("C0")</td>
+
+                                <td class="px-6 py-4">
+                                    @{
+                                        var statusText = string.IsNullOrWhiteSpace(hotel.Status) ? "OPTIMAL" : hotel.Status;
+
+                                        var statusColor =
+                                        statusText == "PEAK SEASON" ? "bg-amber-500/10 text-amber-500" :
+                                        statusText == "LOW" ? "bg-rose-500/10 text-rose-500" :
+                                        "bg-emerald-500/10 text-emerald-500";
+                                    }
+                                    <span class="px-2 py-0.5 rounded-full @statusColor text-[10px] font-bold">@statusText</span>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
+        <div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+            <div class="p-5 border-b border-slate-200 dark:border-slate-800">
+                <h2 class="font-bold">Sadakat Skor Tablosu</h2>
+            </div>
+            <div class="flex-grow">
+                <div class="divide-y divide-slate-100 dark:divide-slate-800">
+                    @foreach (var customer in Model.TopCustomers)
+                    {
+                        <div class="px-6 py-4 flex items-center justify-between hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+                            <div class="flex items-center gap-3">
+                                <img class="w-8 h-8 rounded-full"
+                                     src="https://ui-avatars.com/api/?name=@customer.FullName&background=random&color=fff"
+                                     alt="@customer.FullName" />
+                                <div>
+                                    <p class="text-sm font-semibold">@customer.FullName</p>
+                                    <p class="text-[10px] text-slate-500">@customer.BookingCount Bookings</p>
+                                </div>
+                            </div>
+                            @{
+                                var badgeColor = customer.Tier == "DIAMOND" ? "bg-primary"
+                                : customer.Tier == "PLATINUM" ? "bg-slate-500"
+                                : "bg-amber-600";
+                            }
+                            <span class="px-2 py-0.5 rounded-md @badgeColor text-white text-[10px] font-bold">@customer.Tier</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const countryCanvas = document.getElementById('revenueByCountryChart');
+            if (countryCanvas) {
+                const rawCountry = @Html.Raw(JsonSerializer.Serialize(Model.RevenueByCountry ?? new List<RevenueByCountryVm>()));
+
+                const labels = rawCountry.map(x => x.countryName ?? x.CountryName);
+                const values = rawCountry.map(x => Number(x.revenue ?? x.Revenue) || 0);
+
+                const toMillions = n => Math.round((n / 1_000_000) * 10) / 10;
+                const dataM = values.map(toMillions);
+
+                new Chart(countryCanvas.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Revenue ($M)',
+                            data: dataM,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: { label: (c) => `$${c.raw}M` }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                ticks: { callback: (v) => `$${v}M` }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const monthlyCanvas = document.getElementById('monthlyRevenueChart');
+            if (monthlyCanvas) {
+                const monthlyRaw = @Html.Raw(JsonSerializer.Serialize(Model.MonthlyRevenue ?? new List<MonthlyRevenueVm>()));
+                const thisYear = @Model.ThisYear;
+                const lastYear = @Model.LastYear;
+
+                const monthNames = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+                const yThis = Array(12).fill(0);
+                const yLast = Array(12).fill(0);
+
+                for (const r of monthlyRaw) {
+                    const yr = r.year ?? r.Year;
+                    const mo = r.month ?? r.Month;
+                    const rev = Number(r.revenue ?? r.Revenue) || 0;
+
+                    if (mo >= 1 && mo <= 12) {
+                        if (yr === thisYear) yThis[mo - 1] = rev;
+                        if (yr === lastYear) yLast[mo - 1] = rev;
+                    }
+                }
+
+                const toMillions = n => Math.round((n / 1_000_000) * 10) / 10;
+                const yThisM = yThis.map(toMillions);
+                const yLastM = yLast.map(toMillions);
+
+                new Chart(monthlyCanvas.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: monthNames,
+                        datasets: [
+                            {
+                                label: thisYear.toString(),
+                                data: yThisM,
+                                tension: 0.35,
+                                borderWidth: 2,
+                                pointRadius: 2
+                            },
+                            {
+                                label: lastYear.toString(),
+                                data: yLastM,
+                                tension: 0.35,
+                                borderWidth: 2,
+                                pointRadius: 2,
+                                borderDash: [6, 6]
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: { label: (c) => `$${c.raw}M` }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                ticks: { callback: (v) => `$${v}M` }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+}

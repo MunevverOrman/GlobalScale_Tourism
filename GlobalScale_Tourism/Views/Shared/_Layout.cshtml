@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - GlobalScale_Tourism</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1152d4",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+
+ 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap/dist/css/jsvectormap.min.css" />
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #101622; 
+        }
+
+  
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #101622;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+
+     
+        .jvm-tooltip {
+            background: rgba(15, 23, 42, .92) !important;
+            border: 1px solid rgba(148, 163, 184, .25) !important;
+            color: #fff !important;
+            padding: 8px 10px !important;
+            border-radius: 10px !important;
+            font-family: Inter, sans-serif !important;
+            font-size: 12px !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,.35) !important;
+        }
+    </style>
+
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+
+    <header class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-background-dark/80 backdrop-blur-md">
+        <div class="px-6 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-8">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+                        <span class="material-icons text-white text-xl">language</span>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight">GlobalScale <span class="text-primary font-medium text-lg">Tourism</span></span>
+                </div>
+                <div class="hidden lg:flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg px-3 py-1.5 border border-slate-200 dark:border-slate-700">
+                    <span class="material-icons text-slate-400 text-sm mr-2">search</span>
+                    <input class="bg-transparent border-none focus:ring-0 text-sm w-64 placeholder-slate-500" placeholder="Search analytics..." type="text" />
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded-lg px-4 py-1.5 gap-3 border border-slate-200 dark:border-slate-700">
+                    <span class="material-icons text-primary text-sm">calendar_today</span>
+                    <span class="text-sm font-medium">Jan 2025 - Dec 2026</span>
+                </div>
+                <div class="flex items-center gap-3 pl-4 border-l border-slate-200 dark:border-slate-800">
+                    <div class="text-right hidden sm:block">
+                        <p class="text-xs font-semibold">Münevver Orman </p>
+                        <p class="text-[10px] text-slate-500 uppercase tracking-wider">Yönetici Admin</p>
+                    </div>
+                    <img class="w-10 h-10 rounded-full border-2 border-primary/20 object-cover" src="https://ui-avatars.com/api/?name=Alex+Sterling&background=1152d4&color=fff" />
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main role="main" class="p-6">
+        @RenderBody()
+    </main>
+
+    <footer class="p-6 border-t border-slate-200 dark:border-slate-800 text-center">
+        <p class="text-xs text-slate-500">© 2026 GlobalScale Tourism Analytics Engine. All rights reserved. Data refreshed 2 minutes ago.</p>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/jsvectormap"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsvectormap/dist/maps/world.js"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
