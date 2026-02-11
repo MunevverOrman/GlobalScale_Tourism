@@ -9,9 +9,13 @@ Bu proje; büyük veri analitiği, dashboard geliştirme ve performans optimizas
 🎯 Projenin Amacı
 
 🔹 Büyük ölçekli veri mimarisi tasarlamak
+
 🔹 1 milyon+ satır üzerinde performans optimizasyonu yapmak
+
 🔹 Gerçek dünya senaryosuna uygun veri dağılımı oluşturmak
+
 🔹 Analitik dashboard projelerine veri altyapısı sağlamak
+
 🔹 SQL Server üzerinde ileri seviye T-SQL tekniklerini uygulamak
 
 Bu proje bir CRUD uygulaması değil; veri mühendisliği yaklaşımıyla tasarlanmış bir sistem simülasyonudur.
@@ -21,8 +25,11 @@ Bu proje bir CRUD uygulaması değil; veri mühendisliği yaklaşımıyla tasarl
 📊 Büyük Veri Ölçeği
 
 🔸 1.000.000+ rezervasyon kaydı
+
 🔸 100.000 benzersiz müşteri
+
 🔸 5.000 otel
+
 🔸 50.000 oda
 
 Gerçek sistem hacmini yansıtan yüksek ölçekli veri modeli.
@@ -34,13 +41,17 @@ Veritabanı hiyerarşisi:
 Countries → Cities → Hotels → Rooms → Bookings
 
 🔸 Foreign Key ilişkileri eksiksiz yapılandırılmıştır
+
 🔸 Veri tutarlılığı garanti altına alınmıştır
+
 🔸 Çok katmanlı ilişkisel yapı korunmuştur
 
 🌍 Kültürel ve Coğrafi Tutarlılık
 
 🔸 Bölgesel isimlendirme mantığı
+
 🔸 Ülkeye özgü otel konseptleri
+
 🔸 Coğrafi dağılıma uygun müşteri profilleri
 
 Veri seti yalnızca büyük değil; analitik olarak da anlamlıdır.
@@ -48,48 +59,66 @@ Veri seti yalnızca büyük değil; analitik olarak da anlamlıdır.
 ⚡ Performans Odaklı Veri Üretimi
 
 🔸 Batch processing mimarisi
+
 🔸 Transaction kontrollü veri üretimi
+
 🔸 Log şişmesini önleyen yapı
+
 🔸 Locking problemlerini minimize eden strateji
 
 📊 Dashboard Katmanı
 
 🔸 ASP.NET Core MVC mimarisi
+
 🔸 Dapper ile yüksek performanslı veri erişimi
+
 🔸 Optimize edilmiş analitik sorgular
+
 🔸 Stitch AI ile oluşturulmuş modern dashboard UI
 
 🛠 Kullanılan Teknolojiler
+
 Backend & Veri Katmanı
 
 🔹 SQL Server
 🔹 T-SQL (Advanced CTE, Window Functions, Modulo algoritmaları)
+
 🔹 Dapper (Micro ORM)
+
 🔹 Transaction & Batch Processing
 
 Veri Simülasyonu
 
 🔹 NEWID()
+
 🔹 CHECKSUM()
 
 Uygulama Katmanı
 
 🔹 ASP.NET Core MVC (.NET)
+
 🔹 N-Tier Architecture
 
 Frontend & UI
 
 🔹 Stitch AI
+
 🔹 Chart.js
+
 🔹 Bootstrap
 
 📈 Kazanılan Yetkinlikler
 
 🔹 Büyük veri modelleme
+
 🔹 SQL performans optimizasyonu
+
 🔹 Execution Plan analizi
+
 🔹 Veri dağılım algoritmaları
+
 🔹 Dashboard analitik mimarisi
+
 🔹 Veri mühendisliği yaklaşımı
 
 🚀 Dashboard Performans Paneli Görselleri
